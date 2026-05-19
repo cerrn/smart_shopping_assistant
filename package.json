@@ -1,0 +1,33 @@
+{
+  "name": "smart-shopping-assistant",
+  "version": "1.0.0",
+  "description": "Akıllı Alışveriş Asistanı - Ürün yorumlarını analiz eden AI destekli masaüstü uygulaması",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "keywords": [
+    "electron",
+    "shopping",
+    "ai",
+    "gemini",
+    "trendyol"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "cheerio": "^1.0.0",
+    "csv-parser": "^3.0.0",
+    "dotenv": "^16.4.0",
+    "marked": "^15.0.0",
+    "puppeteer": "^24.0.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "xlsx": "^0.18.5"
+  }
+}

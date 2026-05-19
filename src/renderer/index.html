@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akıllı Alışveriş Asistanı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Custom Title Bar -->
+  <div id="titlebar">
+    <div class="titlebar-drag">
+      <div class="titlebar-icon">🛍️</div>
+      <span class="titlebar-title">Akıllı Alışveriş Asistanı</span>
+    </div>
+    <div class="titlebar-controls">
+      <button id="btn-minimize" class="titlebar-btn" onclick="electronAPI.minimizeWindow()">
+        <svg width="12" height="12" viewBox="0 0 12 12"><rect y="5" width="12" height="2" fill="currentColor"/></svg>
+      </button>
+      <button id="btn-maximize" class="titlebar-btn" onclick="electronAPI.maximizeWindow()">
+        <svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </button>
+      <button id="btn-close" class="titlebar-btn btn-close" onclick="electronAPI.closeWindow()">
+        <svg width="12" height="12" viewBox="0 0 12 12"><line x1="1" y1="1" x2="11" y2="11" stroke="currentColor" stroke-width="1.5"/><line x1="11" y1="1" x2="1" y2="11" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div id="app">
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h3>📦 Analiz Geçmişi</h3>
+        <button id="btn-new-chat" class="btn-icon" title="Yeni Sohbet">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+      <div id="history-list" class="history-list">
+        <div class="history-empty">
+          <p>Henüz analiz yapılmadı</p>
+          <small>Bir ürün linki göndererek başlayın</small>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="supported-sites">
+          <span class="site-badge trendyol">Trendyol</span>
+          <span class="site-badge hepsiburada">Hepsiburada</span>
+          <span class="site-badge amazon">Amazon</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Chat Area -->
+    <main id="chat-area">
+      <div id="chat-messages" class="chat-messages">
+        <!-- Welcome Message -->
+        <div class="message bot-message welcome-message">
+          <div class="message-avatar">🤖</div>
+          <div class="message-content">
+            <div class="message-bubble">
+              <h2>Merhaba! 👋</h2>
+              <p>Ben <strong>Akıllı Alışveriş Asistanınızım</strong>. Size ürün satın alma kararlarınızda yardımcı olabilirim.</p>
+              <div class="feature-cards">
+                <div class="feature-card">
+                  <span class="feature-icon">🔗</span>
+                  <span>Ürün linki gönderin, analiz edeyim</span>
+                </div>
+                <div class="feature-card">
+                  <span class="feature-icon">⚖️</span>
+                  <span>2+ link ile ürün karşılaştırması</span>
+                </div>
+                <div class="feature-card">
+                  <span class="feature-icon">🧹</span>
+                  <span>Bot ve ilgisiz yorumları filtrelerim</span>
+                </div>
+                <div class="feature-card">
+                  <span class="feature-icon">💬</span>
+                  <span>Ürün hakkında soru sorabilirsiniz</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <div id="chat-input-area" class="chat-input-area">
+        <div class="input-wrapper">
+          <textarea id="chat-input" placeholder="Ürün linki yapıştırın veya mesaj yazın..." rows="1"></textarea>
+          <button id="btn-send" class="btn-send" title="Gönder">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+        <div class="input-hints">
+          <small>Trendyol, Hepsiburada veya Amazon ürün linki yapıştırın • Birden fazla link karşılaştırma yapar</small>
+        </div>
+      </div>
+    </main>
+
+    <!-- Product Detail Panel -->
+    <aside id="product-panel" class="product-panel hidden">
+      <div class="panel-header">
+        <h3>📋 Ürün Detayları</h3>
+        <button id="btn-close-panel" class="btn-icon" title="Paneli Kapat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="product-panel-content" class="panel-content">
+        <!-- Dinamik olarak doldurulacak -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- API Key Missing Modal -->
+  <div id="api-key-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-icon">🔑</div>
+      <h2>API Anahtarı Gerekli</h2>
+      <p>Gemini API anahtarınızı <code>.env</code> dosyasına ekleyin:</p>
+      <pre>GEMINI_API_KEY=your_key_here</pre>
+      <p><a href="https://makersuite.google.com/app/apikey" target="_blank">API anahtarı almak için tıklayın →</a></p>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p id="loading-text">Yükleniyor...</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
